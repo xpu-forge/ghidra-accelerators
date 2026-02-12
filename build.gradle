@@ -1,0 +1,83 @@
+// xpu-forge Ghidra Accelerators — root build orchestration.
+//
+// This file does NOT touch each sub-project's build.gradle; it only adds
+// convenience tasks at the root for building one, many, or all of them.
+//
+// Each sub-project is a Ghidra extension and uses Ghidra's own
+// support/buildExtension.gradle via its sister `ghidra.gradle` file.
+// You MUST set GHIDRA_INSTALL_DIR before invoking any build task.
+//
+// Usage:
+//   gradle listExtensions
+//   gradle :ghidra-tpu:buildExtension
+//   gradle buildAllExtensions
+//   gradle buildExtensions -Pmodules=tpu,aie,hexagon
+
+def enabledSubprojects() {
+    subprojects.findAll { sp ->
+        new File(sp.projectDir, "build.gradle").exists()
+    }
+}
+
+task listExtensions {
+    description = 'Lists all initialized Ghidra extension submodules.'
+    group = 'extension'
+    doLast {
+        def list = enabledSubprojects()
+        if (list.isEmpty()) {
+            println "No submodules initialized."
+            println "Run: git submodule update --init --recursive"
+            return
+        }
+        println "Initialized xpu-forge Ghidra extensions (${list.size()}):"
+        list.each { sp -> println "  - ${sp.name}" }
+        println ""
+        println "Commands:"
+        println "  gradle :${list[0].name}:buildExtension"
+        println "  gradle buildAllExtensions"
+        println "  gradle buildExtensions -Pmodules=tpu,aie,hexagon"
+    }
+}
+
+task buildAllExtensions {
+    description = 'Builds every initialized Ghidra extension ZIP.'
+    group = 'extension'
+    dependsOn enabledSubprojects().collect { it.path + ":buildExtension" }
+}
+
+task buildExtensions {
+    description = 'Builds a subset specified via -Pmodules=name1,name2 (short or full names accepted).'
+    group = 'extension'
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(tasks.buildExtensions)) {
+        if (!project.hasProperty('modules')) {
+            throw new GradleException(
+                "buildExtensions requires -Pmodules=name1,name2 " +
+                "(e.g. -Pmodules=tpu,aie,hexagon). Use `listExtensions` to see what's available.")
+        }
+        def requested = project.property('modules').toString()
+            .split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+        def known = enabledSubprojects().collectEntries { sp ->
+            [(sp.name): sp]
+        }
+        def selected = []
+        def missing = []
+        requested.each { n ->
+            def cand = known["ghidra-${n}"] ?: known[n]
+            if (cand) {
+                selected << cand
+            } else {
+                missing << n
+            }
+        }
+        if (!missing.isEmpty()) {
+            throw new GradleException(
+                "Unknown / uninitialized modules: ${missing.join(', ')}. " +
+                "Run `gradle listExtensions` to see what's available.")
+        }
+        tasks.buildExtensions.dependsOn selected.collect { it.path + ":buildExtension" }
+        logger.lifecycle("[buildExtensions] selected: ${selected*.name.join(', ')}")
+    }
+}

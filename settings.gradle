@@ -1,0 +1,34 @@
+// xpu-forge Ghidra Accelerators — multi-project root.
+//
+// Each subdirectory is a git submodule that is itself a Ghidra extension
+// Gradle project. We include each one only if it has been initialized
+// (so a fresh clone without `git submodule update --init` doesn't crash).
+
+rootProject.name = 'ghidra-accelerators'
+
+def candidates = [
+    'ghidra-cuda',
+    'ghidra-amdgpu',
+    'ghidra-applegpu',
+    'ghidra-intelgpu',
+    'ghidra-tpu',
+    'ghidra-aie',
+    'ghidra-tenstorrent',
+    'ghidra-hexagon',
+    'ghidra-mali',
+    'ghidra-adreno',
+    'ghidra-ane',
+    'ghidra-rvv',
+    'ghidra-falcon',
+]
+
+candidates.each { name ->
+    def dir = new File(rootDir, name)
+    def buildFile = new File(dir, "build.gradle")
+    if (buildFile.exists()) {
+        include name
+        project(":$name").projectDir = dir
+    } else {
+        logger.lifecycle("[settings] skipping ${name} (submodule not initialized; run `git submodule update --init ${name}` to enable)")
+    }
+}
