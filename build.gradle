@@ -50,6 +50,59 @@ task buildExtensions {
     group = 'extension'
 }
 
+task testAllExtensions {
+    description = 'Runs pytest in every initialized submodule that has a tests/ dir.'
+    group = 'extension'
+    doLast {
+        def failures = []
+        enabledSubprojects().each { sp ->
+            def testsDir = new File(sp.projectDir, "tests")
+            if (testsDir.exists()) {
+                println "[test] ${sp.name}"
+                def proc = new ProcessBuilder('python3', '-m', 'pytest', 'tests/', '-q')
+                    .directory(sp.projectDir)
+                    .inheritIO()
+                    .start()
+                if (proc.waitFor() != 0) {
+                    failures << sp.name
+                }
+            } else {
+                println "[test] ${sp.name} -- no tests/, skipping"
+            }
+        }
+        if (!failures.isEmpty()) {
+            throw new GradleException("pytest failed in: ${failures.join(', ')}")
+        }
+    }
+}
+
+task validateAllSleigh {
+    description = 'Runs sleigh -a in every initialized submodule that has data/languages/.'
+    group = 'extension'
+    doLast {
+        if (!System.env.GHIDRA_INSTALL_DIR) {
+            throw new GradleException("GHIDRA_INSTALL_DIR must be set")
+        }
+        def sleigh = new File(System.env.GHIDRA_INSTALL_DIR, "support/sleigh")
+        def failures = []
+        enabledSubprojects().each { sp ->
+            def langDir = new File(sp.projectDir, "data/languages")
+            if (langDir.exists()) {
+                println "[sleigh] ${sp.name}"
+                def proc = new ProcessBuilder(sleigh.absolutePath, '-a', langDir.absolutePath)
+                    .inheritIO()
+                    .start()
+                if (proc.waitFor() != 0) {
+                    failures << sp.name
+                }
+            }
+        }
+        if (!failures.isEmpty()) {
+            throw new GradleException("sleigh -a failed in: ${failures.join(', ')}")
+        }
+    }
+}
+
 gradle.taskGraph.whenReady { taskGraph ->
     if (taskGraph.hasTask(tasks.buildExtensions)) {
         if (!project.hasProperty('modules')) {
