@@ -55,20 +55,36 @@ task testAllExtensions {
     group = 'extension'
     doLast {
         def failures = []
+        def details = [:]
         enabledSubprojects().each { sp ->
             def testsDir = new File(sp.projectDir, "tests")
             if (testsDir.exists()) {
                 println "[test] ${sp.name}"
                 def proc = new ProcessBuilder('python3', '-m', 'pytest', 'tests/', '-q')
                     .directory(sp.projectDir)
-                    .inheritIO()
+                    .redirectErrorStream(true)
                     .start()
-                if (proc.waitFor() != 0) {
+                def output = proc.inputStream.text
+                def rc = proc.waitFor()
+                if (rc != 0) {
                     failures << sp.name
+                    details[sp.name] = "exit=${rc}\n" + output.split('\n').takeRight(40).join('\n')
+                } else {
+                    // Print last line so the user sees the pass count
+                    def summary = output.split('\n').findAll {
+                        it ==~ /^.*\d+ (passed|skipped|failed).*$/
+                    }
+                    if (summary) {
+                        println "  ${summary.last().trim()}"
+                    }
                 }
             } else {
                 println "[test] ${sp.name} -- no tests/, skipping"
             }
+        }
+        details.each { name, body ->
+            println "\n=== ${name} FAILED OUTPUT ==="
+            println body
         }
         if (!failures.isEmpty()) {
             throw new GradleException("pytest failed in: ${failures.join(', ')}")
