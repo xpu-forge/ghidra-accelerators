@@ -65,8 +65,11 @@ $ find . -type f -size +1M -not -path '*/.git/*' -not -path '*/build/*' \
 ghidra-amdgpu/test/hip/rocblas_TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx1100.hsaco.dis
 ```
 
-One file — a `rocblas` disassembly output (text, not binary) used as a
-ground-truth corpus for amdgpu's gfx1100 decoder. Legitimate.
+The only file over 1 MB is a `rocblas` disassembly listing (text, not
+binary). It is one of the rocBLAS and Tensile test files ghidra-amdgpu
+carries as ground truth for its decoder (code objects, two `.hsaco` files
+with their listings, and Tensile metadata), redistributed under rocBLAS's
+MIT licence as recorded in `ghidra-amdgpu/test/THIRD_PARTY_LICENSES.md`.
 
 ## CI security gates
 
