@@ -1,52 +1,52 @@
 [submodule "ghidra-cuda"]
 	path = ghidra-cuda
-	url = git@github.com:xpu-forge/ghidra-cuda.git
+	url = https://github.com/xpu-forge/ghidra-cuda.git
 	branch = main
 [submodule "ghidra-amdgpu"]
 	path = ghidra-amdgpu
-	url = git@github.com:xpu-forge/ghidra-amdgpu.git
+	url = https://github.com/xpu-forge/ghidra-amdgpu.git
 	branch = main
 [submodule "ghidra-applegpu"]
 	path = ghidra-applegpu
-	url = git@github.com:xpu-forge/ghidra-applegpu.git
+	url = https://github.com/xpu-forge/ghidra-applegpu.git
 	branch = main
 [submodule "ghidra-intelgpu"]
 	path = ghidra-intelgpu
-	url = git@github.com:xpu-forge/ghidra-intelgpu.git
+	url = https://github.com/xpu-forge/ghidra-intelgpu.git
 	branch = main
 [submodule "ghidra-tpu"]
 	path = ghidra-tpu
-	url = git@github.com:xpu-forge/ghidra-tpu.git
+	url = https://github.com/xpu-forge/ghidra-tpu.git
 	branch = main
 [submodule "ghidra-aie"]
 	path = ghidra-aie
-	url = git@github.com:xpu-forge/ghidra-aie.git
+	url = https://github.com/xpu-forge/ghidra-aie.git
 	branch = main
 [submodule "ghidra-tenstorrent"]
 	path = ghidra-tenstorrent
-	url = git@github.com:xpu-forge/ghidra-tenstorrent.git
+	url = https://github.com/xpu-forge/ghidra-tenstorrent.git
 	branch = main
 [submodule "ghidra-hexagon"]
 	path = ghidra-hexagon
-	url = git@github.com:xpu-forge/ghidra-hexagon.git
+	url = https://github.com/xpu-forge/ghidra-hexagon.git
 	branch = main
 [submodule "ghidra-mali"]
 	path = ghidra-mali
-	url = git@github.com:xpu-forge/ghidra-mali.git
+	url = https://github.com/xpu-forge/ghidra-mali.git
 	branch = main
 [submodule "ghidra-adreno"]
 	path = ghidra-adreno
-	url = git@github.com:xpu-forge/ghidra-adreno.git
+	url = https://github.com/xpu-forge/ghidra-adreno.git
 	branch = main
 [submodule "ghidra-ane"]
 	path = ghidra-ane
-	url = git@github.com:xpu-forge/ghidra-ane.git
+	url = https://github.com/xpu-forge/ghidra-ane.git
 	branch = main
 [submodule "ghidra-rvv"]
 	path = ghidra-rvv
-	url = git@github.com:xpu-forge/ghidra-rvv.git
+	url = https://github.com/xpu-forge/ghidra-rvv.git
 	branch = main
 [submodule "ghidra-falcon"]
 	path = ghidra-falcon
-	url = git@github.com:xpu-forge/ghidra-falcon.git
+	url = https://github.com/xpu-forge/ghidra-falcon.git
 	branch = main

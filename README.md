@@ -44,7 +44,7 @@ roadmap), and reference disassembler documented per ISA.
 ### Clone with submodules
 
 ```bash
-git clone --recurse-submodules git@github.com:xpu-forge/ghidra-accelerators.git
+git clone --recurse-submodules https://github.com/xpu-forge/ghidra-accelerators.git
 cd ghidra-accelerators
 ```
 
