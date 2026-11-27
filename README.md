@@ -13,24 +13,25 @@ single invocation.
 
 ## What's covered
 
-| Module                | ISA                                         | Status (M1 = first instruction family) |
-|-----------------------|---------------------------------------------|----------------------------------------|
-| **ghidra-cuda**       | NVIDIA SASS (sm_70 → sm_90)                 | Production: ~160 opcodes, 100% on sm_80/86/89 |
-| **ghidra-amdgpu**     | AMD GCN / RDNA 1-4 / CDNA 1-3               | Production: 37 targets across GFX7-GFX11 |
-| **ghidra-applegpu**   | Apple AGX                                   | Active                                  |
-| **ghidra-intelgpu**   | Intel Gen9 / Gen12 / Xe-HPG / Xe-HPC / Xe2  | Production: 503 constructors, 5 variants |
-| **ghidra-tpu**        | Google TPU v4 / v5e / v5p / Trillium        | Phase 2 (UNVALIDATED — no public oracle) |
-| **ghidra-aie**        | AMD Versal AI Engine (AIE / AIE-ML / AIE-2) | Phase 2 (M1: S-slot scalar control)     |
-| **ghidra-tenstorrent**| Tenstorrent Tensix (Grayskull/Wormhole/Blackhole) | Phase 2 (119 real opcodes from tt-llk) |
-| **ghidra-hexagon**    | Qualcomm Hexagon scalar + HVX + HMX (V66-V75) | Phase 2 (41 real opcodes, packet-bit aware) |
-| **ghidra-mali**       | ARM Mali Midgard/Bifrost/Valhall/Gen5       | Phase 2 (Bifrost clause scaffold)       |
-| **ghidra-adreno**     | Qualcomm Adreno A3xx-A8xx                   | Phase 2 (26 real cat0 opcodes from ir3) |
-| **ghidra-ane**        | Apple Neural Engine v1-v4                   | Phase 2 (UNVALIDATED — no public oracle) |
-| **ghidra-rvv**        | RISC-V Vector 1.0 + matrix-ext + vendor variants | Phase 2 (~85 real RVV 1.0 opcodes)    |
-| **ghidra-falcon**     | NVIDIA Falcon fuc4/fuc5 (NV GPU MCU, NOT SASS) | Phase 2 (~75 sized-arith opcodes from envytools) |
+| Module                | ISA                                         | Status |
+|-----------------------|---------------------------------------------|--------|
+| **ghidra-cuda**       | NVIDIA SASS, Maxwell → Blackwell (sm_50 – sm_121) | Volta and later: 96.6% character for character against `nvdisasm` on the repo's own test kernels (88.7% counting the `@Px` guard) |
+| **ghidra-amdgpu**     | AMD GCN / RDNA / CDNA, GFX7 – GFX11 (37 targets) | 100% against `llvm-objdump` on 120 code objects (GFX7 unmeasured: no oracle); 92.35% over a 12M-word encoding sweep |
+| **ghidra-applegpu**   | Apple AGX G13 – G16                         | G13: 18.8% operand-exact against community references; G15 unvalidated on its own silicon; G16 frames all 13 test M4 binaries |
+| **ghidra-intelgpu**   | Intel Gen12/Xe-LP, Xe-HPG, Xe-HPC, Xe2      | 100% against `iga64` on 104 `ocloc` kernels; 81.87% over a random-word sweep. Gen9 not decoded |
+| **ghidra-tpu**        | Google TPU v4 / v5e / v5p / Trillium        | UNVALIDATED scaffold (no public oracle) |
+| **ghidra-aie**        | AMD Versal AI Engine (AIE / AIE-ML / AIE-2) | M1: S-slot scalar control + CTL-slot flow; operand fields unverified |
+| **ghidra-tenstorrent**| Tenstorrent Tensix (Grayskull / Wormhole / Blackhole) | M1: ~80 of ~120 documented Tensix opcodes |
+| **ghidra-hexagon**    | Qualcomm Hexagon scalar + HVX + HMX (V66 – V75) | Scaffold: 0% base-mnemonic agreement with `llvm-objdump` on its corpus (see its `docs/STRONG_VALIDATION_FINDINGS.md`) |
+| **ghidra-mali**       | ARM Mali Midgard / Bifrost / Valhall / Gen5 | Valhall: 64-bit grammar, 250 constructors, 245/245 base mnemonics on Mesa's Valhall assembler test cases. Bifrost UNVALIDATED; Gen5 speculative; Midgard skeleton |
+| **ghidra-adreno**     | Qualcomm Adreno A3xx – A8xx                 | cat0 – cat7 constructors; the ir3 mnemonic-coverage check reports no gaps |
+| **ghidra-ane**        | Apple Neural Engine v1 – v4                 | Speculative scaffold, UNVALIDATED (no public oracle) |
+| **ghidra-rvv**        | RISC-V Vector 1.0 + matrix-ext + vendor variants | M1: ~100 constructors across 6 variants |
+| **ghidra-falcon**     | NVIDIA Falcon fuc4 / fuc5 (GPU microcontroller, not SASS) | M1; decode checked against `envydis` over the full byte0 × byte1 space |
 
-Each module has its own `README.md`, `DEVELOPMENT.md`, `PLAN.md` (M1–M5
-roadmap), and reference disassembler documented per ISA.
+Figures are each module's own measurements; its `README.md` gives the method
+and the caveats. Each module also has a `DEVELOPMENT.md`, and most have a
+`PLAN.md` with their roadmap.
 
 ## Quick start
 
