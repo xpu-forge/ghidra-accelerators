@@ -20,11 +20,11 @@ single invocation.
 | **ghidra-applegpu**   | Apple AGX G13 – G16                         | G13: 18.8% operand-exact against community references; G15 unvalidated on its own silicon; G16 frames all 13 test M4 binaries |
 | **ghidra-intelgpu**   | Intel Gen12/Xe-LP, Xe-HPG, Xe-HPC, Xe2      | 100% against `iga64` on 104 `ocloc` kernels; 81.87% over a random-word sweep. Gen9 not decoded |
 | **ghidra-tpu**        | Google TPU v4 / v5e / v5p / Trillium        | UNVALIDATED scaffold (no public oracle) |
-| **ghidra-aie**        | AMD Versal AI Engine (AIE / AIE-ML / AIE-2) | M1: S-slot scalar control + CTL-slot flow; operand fields unverified |
+| **ghidra-aie**        | AMD Versal AI Engine (AIE / AIE-ML / AIE-2) | M1–M4 wired against AM009 mnemonics (about 60 constructors); nothing validated |
 | **ghidra-tenstorrent**| Tenstorrent Tensix (Grayskull / Wormhole / Blackhole) | M1–M3 in, M4 (per-generation split) partial: 116 shared mnemonics, 119 `docs/opcodes.csv` rows |
 | **ghidra-hexagon**    | Qualcomm Hexagon scalar + HVX + HMX (V66 – V75) | Scaffold: 0% base-mnemonic agreement with `llvm-objdump` on its corpus (see its `docs/STRONG_VALIDATION_FINDINGS.md`) |
 | **ghidra-mali**       | ARM Mali Midgard / Bifrost / Valhall / Gen5 | Valhall: 64-bit grammar, 250 constructors, 245/245 base mnemonics on Mesa's Valhall assembler test cases (Mesa `17f1a2c18459`). Bifrost UNVALIDATED; Gen5 speculative; Midgard skeleton |
-| **ghidra-adreno**     | Qualcomm Adreno A3xx – A8xx                 | cat0 – cat7 constructors; the ir3 mnemonic-coverage check reports no gaps |
+| **ghidra-adreno**     | Qualcomm Adreno A3xx – A8xx                 | cat0 – cat7 decode (278 constructors); UNVALIDATED against real shaders |
 | **ghidra-ane**        | Apple Neural Engine v1 – v4                 | Speculative scaffold, UNVALIDATED (no public oracle) |
 | **ghidra-rvv**        | RISC-V Vector 1.0 + matrix-ext + vendor variants | M1–M3 (RVV 1.0 families) plus SiFive, Andes and T-Head extensions; Esperanto and matrix variants are placeholders |
 | **ghidra-falcon**     | NVIDIA Falcon fuc4 / fuc5 (GPU microcontroller, not SASS) | M1; decode checked against `envydis` over the full byte0 × byte1 space |
@@ -38,7 +38,7 @@ and the caveats. Each module also has a `DEVELOPMENT.md`, and most have a
 ### Prerequisites
 
 - Ghidra 12.0.4 or newer, unpacked locally
-- JDK 21 (Temurin recommended)
+- JDK 21 for Ghidra 12.0.x, JDK 25 for Ghidra 12.2 (Temurin recommended)
 - Gradle 8.5+
 - Python 3.12+ (for the per-module test suites; optional)
 
