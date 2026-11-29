@@ -11,6 +11,12 @@ Each subdirectory is a git submodule pointing at an independent repo. The
 top-level Gradle build lets you build one, several, or all of them in a
 single invocation.
 
+Prebuilt extension ZIPs for the released modules (ghidra-cuda, ghidra-amdgpu,
+ghidra-intelgpu, ghidra-applegpu, ghidra-falcon) are on each module's
+Releases page. To get GPU machine code out of the files it ships in (fatbins,
+host executables, archives, model and firmware images) before loading it, see
+[gpu-extract](https://github.com/xpu-forge/gpu-extract).
+
 ## What's covered
 
 | Module                | ISA                                         | Status |
@@ -37,7 +43,8 @@ and the caveats. Each module also has a `DEVELOPMENT.md`, and most have a
 
 ### Prerequisites
 
-- Ghidra 12.0.4 or newer, unpacked locally
+- Ghidra 12.0.4 or newer, unpacked locally (CI builds and tests every module
+  on 12.0.4 and 12.2)
 - JDK 21 for Ghidra 12.0.x, JDK 25 for Ghidra 12.2 (Temurin recommended)
 - Gradle 8.5+
 - Python 3.12+ (for the per-module test suites; optional)
@@ -73,8 +80,9 @@ gradle :ghidra-tpu:buildExtension
 gradle buildExtensions -Pmodules=tpu,aie,hexagon
 ```
 
-Each module's extension ZIP lands in its own `dist/` directory:
-`ghidra-tpu/dist/ghidra_<version>_ghidra-tpu.zip`. Install via
+Each module's extension ZIP lands in its own `dist/` directory, named for
+the Ghidra it was built against and the build date, e.g.
+`ghidra-tpu/dist/ghidra_12.2_PUBLIC_20261129_ghidra-tpu.zip`. Install via
 **File → Install Extensions** in Ghidra.
 
 ### Update submodules to latest

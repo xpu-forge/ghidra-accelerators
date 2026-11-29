@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-all:
-    name: gradle buildAllExtensions
+    name: gradle buildAllExtensions (Ghidra ${{ matrix.ghidra-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
